@@ -9,19 +9,18 @@ import { blogPosts } from "@/lib/site-data";
 
 export function BlogSection() {
   return (
-    <section id="blog" className="bg-white py-20 sm:py-24 lg:py-28">
+    <section id="blog" className="render-optimized bg-[linear-gradient(180deg,#e4f5f8_0%,#f7fcfd_48%,#edf8fb_100%)] py-20 sm:py-24 lg:py-28">
       <Container>
         <SectionHeading
-          eyebrow="Latest Articles"
-          title="Our blog post highlights"
-          description="A premium editorial layout for the existing PRove IT Catalysts article themes."
+          eyebrow="Insights & Perspectives"
+          title="Intelligence That Keeps You Ahead."
         />
 
         <div className="mt-14 grid gap-5 md:grid-cols-3">
           {blogPosts.map((post, index) => (
             <motion.a
               key={post.title}
-              href="#"
+              href="/blog"
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.22 }}

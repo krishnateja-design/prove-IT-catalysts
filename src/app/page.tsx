@@ -4,10 +4,8 @@ import { Footer } from "@/components/home/Footer";
 import { Hero } from "@/components/home/Hero";
 import { Navbar } from "@/components/home/Navbar";
 import { ProcessSection } from "@/components/home/ProcessSection";
-import { ProjectsSection } from "@/components/home/ProjectsSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
-
 import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 
 export default function Home() {
@@ -16,11 +14,9 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        
-        <ProcessSection />
         <ServicesSection />
+        <ProcessSection />
         <WhyChooseUs />
-        <ProjectsSection />
         <TestimonialsSection />
         <BlogSection />
         <CTASection />

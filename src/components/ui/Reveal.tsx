@@ -45,7 +45,7 @@ export function Reveal({
     <motion.div
       className={cn(className)}
       variants={variants[direction]}
-      initial="hidden"
+      initial={false}
       whileInView="visible"
       viewport={{ once: true, amount }}
       transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1], delay }}

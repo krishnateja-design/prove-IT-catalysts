@@ -11,7 +11,7 @@ const logoSrc = "/images/logo.png";
 export function Logo({ className, markClassName }: LogoProps) {
   return (
     <a
-      href="#home"
+      href="/#home"
       aria-label="PRove IT Catalysts home"
       className={cn("inline-flex items-center", className)}
     >

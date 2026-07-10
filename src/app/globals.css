@@ -35,6 +35,86 @@ a {
   text-decoration: none;
 }
 
+.motion-smooth {
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.service-card-image-reveal,
+.service-card-image-reveal img {
+  backface-visibility: hidden;
+}
+
+@supports (content-visibility: auto) {
+  .render-optimized {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
+}
+
+.service-card-image-reveal {
+  transform: translate3d(0, 0, 0);
+}
+
+.service-card-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 50, 71, 0.24) 0%,
+    rgba(8, 50, 71, 0.38) 55%,
+    rgba(8, 50, 71, 0.58) 100%
+  );
+  transition: background 260ms ease;
+}
+
+.home-service-card-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 50, 71, 0.14) 0%,
+    rgba(8, 50, 71, 0.25) 55%,
+    rgba(8, 50, 71, 0.42) 100%
+  );
+}
+
+@media (min-width: 1024px) {
+  .service-card-image-reveal {
+    transform: translate3d(0, 60%, 0);
+  }
+
+  .service-card-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(255, 255, 255, 0.92) 50%,
+      rgba(255, 255, 255, 0) 76%
+    );
+  }
+
+  .group:hover .service-card-image-reveal,
+  .group:focus-visible .service-card-image-reveal {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .group:hover .service-card-overlay,
+  .group:focus-visible .service-card-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 50, 71, 0.58) 0%,
+      rgba(8, 50, 71, 0.68) 52%,
+      rgba(8, 50, 71, 0.84) 100%
+    );
+  }
+
+  .group:hover .home-service-card-overlay,
+  .group:focus-visible .home-service-card-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 50, 71, 0.34) 0%,
+      rgba(8, 50, 71, 0.46) 52%,
+      rgba(8, 50, 71, 0.64) 100%
+    );
+  }
+}
+
 button,
 input {
   font: inherit;

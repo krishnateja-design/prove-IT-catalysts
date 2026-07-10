@@ -3,21 +3,14 @@ import {
   BadgeCheck,
   BarChart3,
   Bot,
-  Brush,
   CheckCircle2,
-  Cloud,
   Code2,
   DatabaseZap,
   Facebook,
-  Headphones,
   HeartPulse,
   Instagram,
-  Laptop,
-  LayoutDashboard,
   Linkedin,
-  Mail,
   Megaphone,
-  MessageCircle,
   MousePointerClick,
   Network,
   PhoneCall,
@@ -53,9 +46,11 @@ export type ProcessStep = {
 
 export type Service = {
   title: string;
+  slug: string;
   description: string;
   icon: LucideIcon;
   href: string;
+  image: string;
 };
 
 export type Reason = {
@@ -94,13 +89,22 @@ export const contact = {
   copyright: "©Copyrights 2026 PRove IT Catalysts"
 };
 
+export const clientLogos = [
+  "Northstar Labs",
+  "Apex Health",
+  "Vertex AI",
+  "Lumen Studio",
+  "BluePeak",
+  "Nova Commerce"
+];
+
 export const navigationItems: NavigationItem[] = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#why-us" },
-  { label: "Services", href: "#services" },
-  { label: "Clients", href: "#clients" },
-  { label: "Blog", href: "#blog" },
-  { label: "Contact", href: "#contact" }
+  { label: "Home", href: "/#home" },
+  { label: "About Us", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Case Studies", href: "/#clients" },
+  { label: "Blogs", href: "/blog" },
+  { label: "Contact", href: "/contact" }
 ];
 
 export const heroStats: Stat[] = [
@@ -110,9 +114,9 @@ export const heroStats: Stat[] = [
     detail: "Digital products, support systems, and service programs shipped."
   },
   {
-    value: "11",
+    value: "9",
     label: "Service Lines",
-    detail: "From websites and apps to billing, staffing, cloud, and support."
+    detail: "Web, apps, billing, AI, staffing, content, consulting, and digital growth."
   },
   {
     value: "24/7",
@@ -121,15 +125,7 @@ export const heroStats: Stat[] = [
   }
 ];
 
-export const clientLogos = [
-  "Xyz Infra Tech",
-  "betaQsolutions",
-  "KGI Groups",
-  "InvestXtramoney",
-  "bqsclicks",
-  "newsheadlinesodisha.com",
-  "RM Infra"
-];
+
 
 export const processSteps: ProcessStep[] = [
   {
@@ -164,81 +160,85 @@ export const processSteps: ProcessStep[] = [
 
 export const services: Service[] = [
   {
-    title: "Website Development",
+    title: "Web Dev",
+    slug: "web-dev",
     description:
-      "Beautiful, responsive, dynamic websites that create a powerful web presence for customers.",
-    icon: LayoutDashboard,
-    href: "#contact"
-  },
-  {
-    title: "Desktop Application",
-    description:
-      "Custom software for Windows and macOS workflows with stable interfaces and practical automation.",
-    icon: Laptop,
-    href: "#contact"
-  },
-  {
-    title: "Mobile App Development",
-    description:
-      "High-quality mobile app solutions designed for speed, clarity, and lasting customer engagement.",
-    icon: Smartphone,
-    href: "#contact"
+      "Custom web applications, enterprise platforms, eCommerce solutions and CMS-powered websites engineered for performance, security, and growth.",
+    icon: Code2,
+    href: "/services/web-dev",
+    image: "/images/web-dev.jpg",
   },
   {
     title: "Medical Billing",
+    slug: "medical-billing",
     description:
-      "Full-cycle medical billing administration that supports accuracy, coordination, and cleaner operations.",
+      "HIPAA-compliant revenue cycle management - accurate claims processing, AR follow-up, credentialing and ICD-10 medical coding that maximizes your reimbursements.",
     icon: HeartPulse,
-    href: "#contact"
+    href: "/services/medical-billing",
+    image: "/images/medical-billing.jpg",
+  },
+  {
+    title: "AI Agents",
+    slug: "ai-agents",
+    description:
+      "Intelligent, autonomous agents that automate workflows, serve customers 24/7, and process complex data - built on GPT-4, Claude and Gemini.",
+    icon: Bot,
+    href: "/services/ai-agents",
+    image: "/images/ai-agents.jpg",
+  },
+  {
+    title: "Mobile Apps",
+    slug: "mobile-apps",
+    description:
+      "Native and cross-platform iOS and Android applications that deliver seamless user experiences - from MVP to full-scale product launch.",
+    icon: Smartphone,
+    href: "/services/mobile-apps",
+    image: "/images/mobile-apps.jpg", 
+  },
+  {
+    title: "Staffing",
+    slug: "staffing",
+    description:
+      "Precision talent placement for IT and healthcare organizations - contract, permanent and remote professionals onboarded within days.",
+    icon: UsersRound,
+    href: "/services/staffing",
+    image: "/images/staffing.jpg",
+  },
+  {
+    title: "Content",
+    slug: "content",
+    description:
+      "Strategic content that establishes authority and drives organic growth - SEO-optimized blogs, technical documentation, and conversion-focused copy.",
+    icon: Sparkles,
+    href: "/services/content",
+    image: "/images/content.jpg",
+  },
+  {
+    title: "Consulting",
+    slug: "consulting",
+    description:
+      "Executive-level technology advisory - AI readiness, digital transformation roadmaps, vendor selection and product strategy for growth-stage companies.",
+    icon: Network,
+    href: "/services/consulting",
+    image: "/images/consulting.jpg",
+  },
+  {
+    title: "Generative AI",
+    slug: "generative-ai",
+    description:
+      "Custom large language model applications, Document AI, image generation pipelines and voice AI that create genuine competitive advantage.",
+    icon: DatabaseZap,
+    href: "/services/generative-ai",
+    image: "/images/generative-ai.jpg",
   },
   {
     title: "Digital Marketing",
+    slug: "digital-marketing",
     description:
-      "Campaigns and content systems focused on qualified traffic, better engagement, and measurable growth.",
+      "Full-funnel digital growth - SEO, paid media, social strategy, email automation and analytics that generate measurable, attributable ROI.",
     icon: Megaphone,
-    href: "#contact"
-  },
-  {
-    title: "Graphic Design",
-    description:
-      "Visual communication, brand assets, and creative systems that make your message easier to remember.",
-    icon: Brush,
-    href: "#contact"
-  },
-  {
-    title: "Technical Support",
-    description:
-      "Technical help, application support, and issue resolution built to keep your users confident.",
-    icon: Headphones,
-    href: "#contact"
-  },
-  {
-    title: "Voice Support",
-    description:
-      "Human, brand-aware voice process services that turn customer conversations into trust.",
-    icon: MessageCircle,
-    href: "#contact"
-  },
-  {
-    title: "Cloud Services",
-    description:
-      "On-demand computing, storage, and infrastructure support for scalable business operations.",
-    icon: Cloud,
-    href: "#contact"
-  },
-  {
-    title: "Staffing Services",
-    description:
-      "Skilled and qualified personnel for organizations that need dependable team capacity.",
-    icon: UsersRound,
-    href: "#contact"
-  },
-  {
-    title: "Email Support",
-    description:
-      "Clear, timely email assistance that keeps customers informed and issues moving to resolution.",
-    icon: Mail,
-    href: "#contact"
+    href: "/services/digital-marketing",
+    image: "/images/digital-marketing.jpg",
   }
 ];
 
@@ -272,16 +272,16 @@ export const reasons: Reason[] = [
 export const projects: Project[] = [
   {
     title: "Responsive Website Experience",
-    category: "Website Development",
+    category: "Web Dev",
     description:
-      "A fast, polished digital presence with responsive layouts, conversion-focused content, and clear service paths.",
+      "A fast, polished web platform with responsive layouts, conversion-focused content, and clear service paths.",
     image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=72",
     metric: "Web launch"
   },
   {
     title: "Mobile Growth Platform",
-    category: "App Development",
+    category: "Mobile Apps",
     description:
       "A high-quality app experience shaped around smooth onboarding, customer engagement, and measurable adoption.",
     image:
@@ -298,13 +298,13 @@ export const projects: Project[] = [
     metric: "Ops workflow"
   },
   {
-    title: "Cloud Support Desk",
-    category: "Cloud & Support",
+    title: "AI Agent Operations",
+    category: "AI Agents",
     description:
-      "A support-ready cloud operating model for technical help, application support, and scalable service delivery.",
+      "An intelligent automation layer for workflow triage, customer handling, and complex data processing.",
     image:
       "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80",
-    metric: "Support layer"
+    metric: "Automation layer"
   }
 ];
 
@@ -345,34 +345,36 @@ export const testimonials: Testimonial[] = [
 
 export const blogPosts: BlogPost[] = [
   {
-    title: "They are here to PRove IT",
-    category: "Web Development",
+    title: "How Agentic AI Is Redefining Enterprise Automation in 2026",
+    category: "Agentic AI",
     excerpt:
-      "How a stronger digital presence helps service businesses communicate, convert, and support customers.",
-    date: "Jan 14",
-    readTime: "4 min read",
+      "A practical analysis of multi-step AI agents, their real-world ROI, and how to evaluate readiness.",
+    date: "2026",
+    readTime: "7 min read",
     image:
-      "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1000&q=80"
+      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80"
   },
   {
-    title: "The App Development Advantage",
-    category: "App Development",
+    title:
+      "The Revenue Cycle Management Playbook: Five Billing Mistakes Costing Your Practice Thousands",
+    category: "Medical Billing",
     excerpt:
-      "Reasons why focused mobile experiences can become one of the clearest growth channels for a brand.",
-    date: "Feb 08",
-    readTime: "5 min read",
-    image:
-      "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    title: "The Best Medical Billing Workflow",
-    category: "Software",
-    excerpt:
-      "What healthcare teams need from complete billing support, service visibility, and dependable follow-through.",
-    date: "Mar 21",
+      "An evidence-based breakdown of common billing errors and systematic fixes.",
+    date: "2026",
     readTime: "6 min read",
     image:
       "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=80"
+  },
+  {
+    title:
+      "SEO After AI Overviews: The 2026 Strategy for Ranking, Visibility and Conversion",
+    category: "SEO Strategy",
+    excerpt:
+      "How Google's AI Search is reshaping organic strategy and what to do about it.",
+    date: "2026",
+    readTime: "6 min read",
+    image:
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80"
   }
 ];
 
@@ -380,26 +382,31 @@ export const footerColumns = [
   {
     title: "Company",
     links: [
-      { label: "About us", href: "#why-us" },
-      { label: "Clients", href: "#clients" },
-      { label: "Blog", href: "#blog" },
-      { label: "Contact Us", href: "#contact" }
+      { label: "About us", href: "/#why-us" },
+      { label: "Clients", href: "/#clients" },
+      { label: "Blogs", href: "/blog" },
+      { label: "Contact Us", href: "/#contact" }
     ]
   },
   {
     title: "Services",
     links: [
-      { label: "Website Development", href: "#services" },
-      { label: "Mobile App Development", href: "#services" },
-      { label: "Medical Billing", href: "#services" },
-      { label: "Cloud Services", href: "#services" }
+      { label: "Web Dev", href: "/services/web-dev" },
+      { label: "Medical Billing", href: "/services/medical-billing" },
+      { label: "AI Agents", href: "/services/ai-agents" },
+      { label: "Mobile Apps", href: "/services/mobile-apps" },
+      { label: "Staffing", href: "/services/staffing" },
+      { label: "Content", href: "/services/content" },
+      { label: "Consulting", href: "/services/consulting" },
+      { label: "Generative AI", href: "/services/generative-ai" },
+      { label: "Digital Marketing", href: "/services/digital-marketing" }
     ]
   },
   {
     title: "Quick Links",
     links: [
-      { label: "Home", href: "#home" },
-      { label: "Services", href: "#services" },
+      { label: "Home", href: "/#home" },
+      { label: "Services", href: "/#services" },
       { label: "Terms and Conditions", href: "#" },
       { label: "Privacy Policy", href: "#" }
     ]

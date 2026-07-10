@@ -1,8 +1,8 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { motion } from "motion/react";
-import { type MouseEvent, type ReactNode, useState } from "react";
+import { motion, useMotionValue, useSpring } from "motion/react";
+import { type MouseEvent, type ReactNode, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 type MagneticButtonProps = {
@@ -29,24 +29,41 @@ export function MagneticButton({
   variant = "primary",
   icon
 }: MagneticButtonProps) {
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const boundsRef = useRef<DOMRect | null>(null);
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const springConfig = { stiffness: 170, damping: 16, mass: 0.35 };
+  const x = useSpring(rawX, springConfig);
+  const y = useSpring(rawY, springConfig);
+
+  function handleMouseEnter(event: MouseEvent<HTMLAnchorElement>) {
+    boundsRef.current = event.currentTarget.getBoundingClientRect();
+  }
 
   function handleMouseMove(event: MouseEvent<HTMLAnchorElement>) {
-    const rect = event.currentTarget.getBoundingClientRect();
+    const rect =
+      boundsRef.current ?? event.currentTarget.getBoundingClientRect();
     const x = event.clientX - rect.left - rect.width / 2;
     const y = event.clientY - rect.top - rect.height / 2;
-    setOffset({ x: x * 0.16, y: y * 0.16 });
+    rawX.set(x * 0.16);
+    rawY.set(y * 0.16);
+  }
+
+  function handleMouseLeave() {
+    boundsRef.current = null;
+    rawX.set(0);
+    rawY.set(0);
   }
 
   return (
     <motion.a
       href={href}
+      onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
-      onMouseLeave={() => setOffset({ x: 0, y: 0 })}
-      animate={offset}
-      transition={{ type: "spring", stiffness: 170, damping: 16, mass: 0.35 }}
+      onMouseLeave={handleMouseLeave}
+      style={{ x, y }}
       className={cn(
-        "group inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-extrabold tracking-normal transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:min-h-14 sm:px-7",
+        "group inline-flex min-h-12 transform-gpu items-center justify-center gap-2 rounded-full px-6 text-sm font-extrabold tracking-normal transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:min-h-14 sm:px-7",
         variants[variant],
         className
       )}

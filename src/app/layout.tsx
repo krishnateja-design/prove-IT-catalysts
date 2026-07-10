@@ -2,22 +2,24 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PRove IT Catalysts | Web, App, Support & Cloud Services",
+  title: "PRove IT Catalysts | Web, App, AI & Digital Growth Services",
   description:
-    "PRove IT Catalysts creates responsive websites, mobile apps, technical support, medical billing, cloud services, staffing, and digital growth solutions.",
+    "PRove IT Catalysts creates custom web platforms, mobile apps, medical billing systems, AI agents, staffing, content, consulting, generative AI, and digital marketing solutions.",
   keywords: [
     "PRove IT Catalysts",
-    "website development",
-    "mobile app development",
-    "technical support",
+    "web development",
+    "mobile apps",
     "medical billing",
-    "cloud services"
+    "AI agents",
+    "generative AI",
+    "digital marketing",
+    "staffing"
   ],
   metadataBase: new URL("https://www.proveitcatalysts.com"),
   openGraph: {
     title: "PRove IT Catalysts",
     description:
-      "Modern technology services for websites, mobile apps, support, billing, cloud, staffing, and digital marketing.",
+      "Modern technology services for web platforms, mobile apps, billing, AI, staffing, content, consulting, and digital growth.",
     url: "https://www.proveitcatalysts.com",
     siteName: "PRove IT Catalysts",
     locale: "en_US",

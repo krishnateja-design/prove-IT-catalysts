@@ -1,0 +1,18 @@
+
+> proveit-catalysts-redesign@0.1.0 dev
+> next dev --port 3000
+
+   ▲ Next.js 15.5.20
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.88.26:3000
+
+ ✓ Starting...
+ ✓ Ready in 2.2s
+ ○ Compiling / ...
+ ✓ Compiled / in 6s (1611 modules)
+ GET / 200 in 7135ms
+ ○ Compiling /services ...
+ ✓ Compiled /services in 2.1s (1624 modules)
+ GET /services 200 in 2671ms
+ GET / 200 in 171ms
+ GET /services 200 in 113ms

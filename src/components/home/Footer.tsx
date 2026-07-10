@@ -5,15 +5,15 @@ import { contact, footerColumns, services, socialLinks } from "@/lib/site-data";
 
 export function Footer() {
   return (
-    <footer className="border-t border-brand-border bg-brand-paper">
+    <footer className="border-t border-brand-border bg-[linear-gradient(180deg,#f7fcfd_0%,#e8f7fa_100%)]">
       <Container className="py-14 sm:py-16">
         <div className="grid gap-10 lg:grid-cols-[1.15fr_1.85fr_1fr]">
           <div>
             <Logo />
             <p className="mt-5 max-w-sm text-sm leading-7 text-brand-body">
-              PRove IT Catalysts builds beautiful websites, high-quality mobile
-              apps, technical support, medical billing, cloud services, staffing,
-              and digital marketing solutions.
+              PRove IT Catalysts builds custom web platforms, mobile apps,
+              medical billing systems, AI agents, staffing, content, consulting,
+              generative AI and digital marketing solutions.
             </p>
             <div className="mt-6 flex gap-3">
               {socialLinks.map((item) => {
